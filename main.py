@@ -7,8 +7,16 @@ LINE = (
 )
 
 
+def validate(line):
+    if not 1 <= len(line) <= 199:
+        raise ValueError("entry line must be 1-199 chars, got %d" % len(line))
+    if "\n" in line or not line.strip():
+        raise ValueError("entry must be one non-blank line")
+    return line
+
+
 def main():
-    assert 1 <= len(LINE) <= 199, len(LINE)
+    validate(LINE)
     os.makedirs("/output", exist_ok=True)
     path = "/output/entry.txt"
     with open(path, "w", encoding="utf-8", newline="\n") as f:
